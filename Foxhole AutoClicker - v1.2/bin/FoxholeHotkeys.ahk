@@ -1,0 +1,145 @@
+﻿#singleInstance, Force
+#MaxThreadsPerHotkey 2
+SetWorkingDir, %A_ScriptDir%
+
+;------------------------------------------------------------;
+; Foxhole Hotkeys - GUI Version - by Tommythebold            ;
+;------------------------------------------------------------;
+; Default key bindings are:									 ;
+; F2 - Spam Left Click at Location                           ;
+; F3 - Hold W                                                ;
+; F4 - Hold S                                                ;
+; F5 - Hold Right Click                                      ;
+; F6 - Hold Left Click                                       ;
+; F7 - Suspend Program                                       ;
+; F9 - Exit Program                                          ;
+; All hotkeys work on ALL windows (not just Foxhole).        ;
+;------------------------------------------------------------;
+; If you want to manually change keybinds, use the           ;
+; FoxholeHotkeysManual version in the bin folder.            ;
+; https://github.com/Tommythebold/Foxhole-AutoClicker        ;
+;------------------------------------------------------------;
+
+IniRead, HoldW, KeyBindings.ini, Hotkeys, Hold W
+IniRead, HoldS, KeyBindings.ini, Hotkeys, Hold S
+IniRead, HoldLeft, KeyBindings.ini, Hotkeys, Hold Left
+IniRead, HoldRight, KeyBindings.ini, Hotkeys, Hold Right
+IniRead, SpamLeft, KeyBindings.ini, Hotkeys, Spam Left
+IniRead, SpamLeftBuild, KeyBindings.ini, Hotkeys, Spam Left Build
+IniRead, Suspend, KeyBindings.ini, Hotkeys, Suspend
+IniRead, Close, KeyBindings.ini, Hotkeys, Close
+
+Hotkey, %HoldW%, Hold_W
+Hotkey, %HoldS%, Hold_S
+Hotkey, %HoldRight%, Hold_Right
+Hotkey, %HoldLeft%, Hold_Left
+Hotkey, %SpamLeft%, Spam_Left
+Hotkey, %SpamLeftBuild%, Spam_Left_Build
+Hotkey, %Suspend%, Key_Suspend
+Hotkey, %Close%, Key_Close
+return
+
+;-----------------------------;
+; Spam Left Click at Location ;
+;-----------------------------;
+
+Spam_Left:
+MouseGetPos, xpos, ypos
+Click, %xpos%, %ypos%
+T := !T
+While (T) {
+	Click, %xpos%, %ypos%
+	sleep, 100
+}
+return
+
+;-----------------;
+; Hold Left Click ;
+;-----------------;
+
+Hold_Left:
+MouseGetPos, xpos, ypos
+T := !T
+While (T) {
+	Click, %xpos%, %ypos%, Down
+}
+Click, %xpos%, %ypos%, Up
+return
+
+;------------------------------;
+; Spam Left Click for Building ;
+;------------------------------;
+Spam_Left_Build:
+MouseGetPos, xpos, ypos
+T := !T
+While (T) {
+	Click, %xpos%, %ypos%
+	sleep, 100
+}
+return
+
+;------------------;
+; Hold Right Click ;
+;------------------;
+
+Hold_Right:
+MouseGetPos, xpos, ypos
+T := !T
+While (T) {
+	Click, %xpos%, %ypos%, Right, Down
+}
+Click, %xpos%, %ypos%, Right, Up
+return
+
+;---------;
+; Hold W  ;
+;---------;
+
+Hold_W:
+toggle := !toggle
+if (toggle) {
+	Send, {w down}
+	SetTimer, PressW, 1000
+}	else {
+	Send, {w up}
+	SetTimer, PressW, Off
+}
+return
+
+PressW:
+Send, {w down}
+return
+
+;--------;
+; Hold S ;
+;--------;
+
+Hold_S:
+toggle := !toggle
+if (toggle) {
+	Send, {s down}
+	SetTimer, PressS, 1000
+}	else {
+	Send, {s up}
+	SetTimer, PressS, Off
+}
+return
+
+PressS:
+Send, {s down}
+return
+
+;-----------------;
+; Suspend Program ;
+;-----------------;
+
+Key_Suspend:
+Suspend
+return
+
+;---------------;
+; Close Program ;
+;---------------;
+
+Key_Close:
+ExitApp
